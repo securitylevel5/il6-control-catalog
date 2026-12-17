@@ -1,0 +1,15 @@
+[project]
+name = "il6-control-catalog"
+version = "0.1.0"
+description = "PDF extraction scripts for the IL6 control catalog overlays."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = [
+    # PDF extraction (imported as fitz)
+    "pymupdf>=2.2",
+]
+
+[tool.uv]
+# Standalone scripts and a static site. There is no importable package to build.
+package = false
