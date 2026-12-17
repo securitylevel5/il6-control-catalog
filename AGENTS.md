@@ -19,11 +19,10 @@ This is a web application for viewing and managing security control overlays tha
 Python 3.13 (pinned in `.python-version`), managed with `uv`. Never use bare `pip` or conda.
 
 ```bash
-# One-time environment setup
-uv venv --python 3.13
-uv pip install -r requirements.txt
+# One-time environment setup (creates .venv from uv.lock)
+uv sync
 
-# Extract overlay data from PDFs (requires PyMuPDF/fitz)
+# Extract overlay data from PDFs (requires PyMuPDF)
 uv run python cnssi_1253/extract_cnssi_1253.py cnssi_1253/CNSSI_1253_2022.pdf
 uv run python classified_information/extract_classified_information.py classified_information/classified_information_overlay_2022.pdf
 
@@ -105,6 +104,6 @@ No automated tests exist. Manual testing process:
 
 ## Dependencies
 
-- **Python**: 3.13, PyMuPDF (fitz) for PDF extraction (see `requirements.txt`)
+- **Python**: 3.13, PyMuPDF for PDF extraction (see `pyproject.toml`, locked in `uv.lock`; add or upgrade with `uv add` / `uv lock --upgrade`)
 - **JavaScript**: None (vanilla JS only)
 - **Deployment**: GitHub Pages
