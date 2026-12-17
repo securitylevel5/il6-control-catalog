@@ -10,7 +10,7 @@ Usage:
     python extract_classified_information.py <pdf_file>
 """
 
-import fitz  # PyMuPDF
+import pymupdf
 import json
 import re
 import sys
@@ -50,7 +50,7 @@ def extract_controls_from_pdf(pdf_path: str) -> Dict:
     
     Returns a dictionary mapping control IDs to their specifications.
     """
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     controls = {}
     
     # Find the start of Section 6
