@@ -51,7 +51,7 @@ xdg-open index.html  # Linux
 Or serve locally:
 
 ```bash
-python -m http.server 8000
+uv run python -m http.server 8000
 # Visit http://localhost:8000
 ```
 
@@ -108,12 +108,11 @@ The application uses a PDF → JSON → Web pipeline:
 
 ### Extracting Data from PDFs
 
-The extractors target **Python 3.13** (pinned in `.python-version`) and depend on PyMuPDF (fitz). Set up the environment with [uv](https://docs.astral.sh/uv/):
+The extractors target **Python 3.13** (pinned in `.python-version`) and depend on PyMuPDF. Set up the environment with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-# Create the environment and install dependencies
-uv venv --python 3.13
-uv pip install -r requirements.txt
+# Create the environment and install the locked dependencies
+uv sync
 ```
 
 The extractor scripts write their JSON output to the **current working directory**, so run them from the repository root:
@@ -199,7 +198,7 @@ The site is deployed at [https://il6.sl5taskforce.org/](https://il6.sl5taskforce
 | Component | Dependency |
 |-----------|------------|
 | **Web App** | None (vanilla JavaScript) |
-| **PDF Extraction** | Python 3.13, PyMuPDF (`uv pip install -r requirements.txt`) |
+| **PDF Extraction** | Python 3.13, PyMuPDF (`uv sync`) |
 | **Deployment** | GitHub Pages |
 
 ---

@@ -4,7 +4,7 @@ Extract CNSSI 1253 2022 overlay data from PDF using table extraction.
 Final version: Uses range-based column detection for robust extraction.
 """
 
-import fitz
+import pymupdf
 import json
 import re
 import sys
@@ -285,7 +285,7 @@ def extract_controls_from_page(page, prev_structure=None) -> Tuple[List[Dict], T
 
 def extract_cnssi_1253_2022(pdf_path: str, debug_page: Optional[int] = None) -> Dict[str, Dict]:
     """Extract all CNSSI 1253 2022 overlay data from the PDF."""
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     all_controls = {}
     
     # Tables start around page 25 (D-4)
